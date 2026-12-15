@@ -17,6 +17,7 @@ public class Address {
     private String streetName;
     private String number;
     private String floor;
+    private String door;
 
     private double lat;
     private double lng;
@@ -25,10 +26,11 @@ public class Address {
     @JoinColumn(name = "city_id")
     private City city;
 
-    public Address(String streetName, String number, String floor, double lat, double lng, City city) {
+    public Address(String streetName, String number, String floor, String door, double lat, double lng, City city) {
         this.streetName = streetName;
         this.number = number;
         this.floor = floor;
+        this.door = door;
         this.lat = lat;
         this.lng = lng;
         this.city = city;

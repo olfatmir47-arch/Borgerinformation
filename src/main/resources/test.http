@@ -97,3 +97,7 @@ Content-Type: application/json
     "cityName": "København"
   }
 }
+
+###
+GET http://localhost:7070/users
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJCb3JnZXJJbmZvcm1hdGlvbiIsInN1YiI6InBpQGxpdmUuY29tIiwiZXhwIjoxNzk3MTc3ODc2LCJyb2xlcyI6IlVTRVIiLCJ1c2VybmFtZSI6InBpQGxpdmUuY29tIn0.1fzTXXM2zRjDt2yvz-oFPn1dyEqgOtJRXy4pTaqeo5k

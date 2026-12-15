@@ -4,7 +4,6 @@ import DAOs.AddressDAO;
 import DAOs.CityDAO;
 import DAOs.UserDAOImpl;
 import DTO.Address.CoordinatesDTO;
-import DTO.Security.JwtUserDTO;
 import DTO.User.CreateUserDTO;
 import DTO.User.UserDTO;
 import app.exceptions.ApiException;
@@ -32,6 +31,14 @@ public class UserService {
     public User createUser(CreateUserDTO dto) {
 
         dto.validate();
+
+        String email = dto.getEmail().trim().toLowerCase();
+
+        // 1. Tjek om brugeren findes, FØR du opretter by og adresse
+        if (userDAO.findByEmail(email) != null) {
+            throw new IllegalArgumentException("User already exists");
+        }
+
         City city = cityDAO.findByPostalCode(dto.getAddress().getPostalCode());
 
         if (city == null) {
@@ -47,6 +54,7 @@ public class UserService {
                 dto.getAddress().getStreetName(),
                 dto.getAddress().getNumber(),
                 dto.getAddress().getFloor(),
+                dto.getAddress().getDoor(),
                 city
         );
 
@@ -64,16 +72,12 @@ public class UserService {
             address.setStreetName(dto.getAddress().getStreetName());
             address.setNumber(dto.getAddress().getNumber());
             address.setFloor(dto.getAddress().getFloor());
+            address.setDoor(dto.getAddress().getDoor());
             address.setLat(coords.getLat());
             address.setLng(coords.getLng());
             address.setCity(city);
 
             addressDAO.createAddress(address);
-        }
-
-        User existing = userDAO.findByEmail(dto.getEmail());
-        if (existing != null) {
-            throw new IllegalArgumentException("User already exists");
         }
 
         User user = new User();
@@ -100,11 +104,26 @@ public class UserService {
         return users.stream().map(UserDTO::new).toList();
     }
 
-    public User updateUser(int id, CreateUserDTO dto){
+    public User updateUser(int id, CreateUserDTO dto, dk.bugelhartmann.UserDTO loggedInUser){
+        String email = loggedInUser.getUsername();
+        User currentUser = userDAO.findByEmail(email);
+
+        if (currentUser == null) {
+            throw new ApiException(404, "User not found");
+        }
+
+        boolean isAdmin = loggedInUser.getRoles().contains("ADMIN");
+
+       if(!isAdmin && !currentUser.getId().equals(id)) {
+           throw new ApiException(403, "Forbidden");
+       }
+
         User user = userDAO.findById(id);
+
         if (user == null) {
             throw new ApiException(404, "User not found");
         }
+
         user.setFirstName(dto.getFirstName());
         user.setLastName(dto.getLastName());
         user.setEmail(dto.getEmail());
@@ -118,6 +137,7 @@ public class UserService {
         address.setStreetName(dto.getAddress().getStreetName());
         address.setNumber(dto.getAddress().getNumber());
         address.setFloor(dto.getAddress().getFloor());
+        address.setDoor(dto.getAddress().getDoor());
         user.setAddress(address);
 
         City city = address.getCity();
@@ -132,7 +152,20 @@ public class UserService {
         return userDAO.update(user);
     }
 
-    public void delete(int id){
+    public void delete(int id, dk.bugelhartmann.UserDTO loggedInUser){
+        String email = loggedInUser.getUsername();
+        User currentUser = userDAO.findByEmail(email);
+
+        if (currentUser == null) {
+            throw new ApiException(404, "User not found");
+        }
+
+        boolean isAdmin = loggedInUser.getRoles().contains("ADMIN");
+
+        if(!isAdmin && !currentUser.getId().equals(id)) {
+            throw new ApiException(403, "Forbidden");
+        }
+
         User user = userDAO.findById(id);
         if(user == null) {
             throw new ApiException(404, "User not found");

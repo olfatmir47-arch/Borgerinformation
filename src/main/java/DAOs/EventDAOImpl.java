@@ -4,6 +4,7 @@ import app.config.HibernateConfig;
 import app.exceptions.ApiException;
 import entities.Category;
 import entities.Event;
+import entities.User;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.PersistenceException;
@@ -110,5 +111,12 @@ public class EventDAOImpl implements OccurrenceDAO<Event> {
     @Override
     public Set<Event> findByType(Event object) {
         return Set.of();
+    }
+
+    public List<Event> findAllEventsByUser(User user) {
+        EntityManager em = emf.createEntityManager();
+        return em.createQuery("SELECT e FROM Event e WHERE e.user = :user", Event.class)
+                .setParameter("user", user)
+                .getResultList();
     }
 }

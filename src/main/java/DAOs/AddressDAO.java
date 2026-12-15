@@ -29,7 +29,7 @@ public class AddressDAO {
         return address;
     }
 
-    public Address findAddress(String streetName, String number, String floor, City city) {
+    public Address findAddress(String streetName, String number, String floor, String door, City city) {
         EntityManager em = emf.createEntityManager();
         try {
             TypedQuery<Address> query = em.createQuery(
@@ -37,12 +37,14 @@ public class AddressDAO {
                             "WHERE a.streetName = :streetName " +
                             "AND a.number = :number " +
                             "AND a.floor = :floor " +
+                            "AND a.door = :door " +
                             "AND a.city.id = :cityId",
                     Address.class
             );
             query.setParameter("streetName", streetName);
             query.setParameter("number", number);
             query.setParameter("floor", floor);
+            query.setParameter("door", door);
             query.setParameter("cityId", city.getId());
 
             List<Address> results = query.getResultList();

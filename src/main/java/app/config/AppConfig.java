@@ -33,7 +33,7 @@ public class AppConfig {
 
         UserController userController = new UserController(userService);
         CategoryController categoryController = new CategoryController(categoryService);
-        EventController eventController = new EventController(eventService);
+        EventController eventController = new EventController(eventService, userDAO);
         SecurityController securityController = new SecurityController(emf);
 
         app.beforeMatched(securityController::authenticate);

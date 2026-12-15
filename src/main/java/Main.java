@@ -12,7 +12,15 @@ public class Main {
 
     public static void main(String[] args) throws UnknownHostException {
 
-        Javalin app = Javalin.create(config ->{config.jsonMapper(new JavalinJackson());}).start(7070);
+        Javalin app = Javalin.create(config -> {
+            config.jsonMapper(new JavalinJackson());
+
+            config.bundledPlugins.enableCors(cors -> {
+                cors.addRule(it -> {
+                    it.allowHost("http://localhost:5173");
+                });
+            });
+        }).start(7070);
         app.exception(Exception.class, (e, ctx) -> {
             e.printStackTrace();
         });

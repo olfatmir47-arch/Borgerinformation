@@ -6,6 +6,7 @@ import org.mindrot.jbcrypt.BCrypt;
 
 import java.time.LocalDate;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -40,14 +41,13 @@ public class User implements ISecurityUser {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-
     @Column
     private Integer id;
     @Column
     private String firstName;
     @Column
     private String lastName;
-    @Column
+    @Column(unique = true, nullable = false)
     private String email;
     @Column
     @Setter(AccessLevel.NONE)
@@ -62,6 +62,11 @@ public class User implements ISecurityUser {
     @JoinColumn(name = "address_id")
     private Address address;
 
+    /*
+    @OneToMany
+    @JoinColumn(name = "event_id")
+    private List<Event> eventList;
+    */
 
     public void setPassword(String password) {
         this.password = BCrypt.hashpw(password, BCrypt.gensalt());
