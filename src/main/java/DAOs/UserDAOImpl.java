@@ -77,15 +77,19 @@ public class UserDAOImpl implements UserDAO {
         return false;
     }
 
-    @Override
-    public User findByEmail(String email) {
-        EntityManager em = emf.createEntityManager();
+@Override
+public User findByEmail(String email) {
+
+    try (EntityManager em = emf.createEntityManager()) {
+
         return em.createQuery(
-                        "SELECT u FROM User u WHERE u.email = :email", User.class)
+                        "SELECT u FROM User u WHERE u.email = :email",
+                        User.class)
                 .setParameter("email", email)
                 .getResultStream()
                 .findFirst()
                 .orElse(null);
-
     }
+}
+
 }

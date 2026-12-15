@@ -1,6 +1,7 @@
 ###
 POST http://localhost:7070/adminPage
 Content-Type: application/
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJCb3JnZXJJbmZvcm1hdGlvbiIsInN1YiI6Im9sZmF0QGhvdG1haWwuY29tIiwiZXhwIjoxNzkzNzUyMDQwLCJyb2xlcyI6IkFETUlOIiwidXNlcm5hbWUiOiJvbGZhdEBob3RtYWlsLmNvbSJ9.y7veV_eELEyXMIwKC6r9ybpI8z_7qaBMKdAUl4h8RRM
 
 {
 "name": "Sport"
@@ -9,22 +10,17 @@ Content-Type: application/
 ###
 POST http://localhost:7070/adminPage
 Content-Type: application/
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJCb3JnZXJJbmZvcm1hdGlvbiIsInN1YiI6Im9sZmF0QGhvdG1haWwuY29tIiwiZXhwIjoxNzkzNzUyMDQwLCJyb2xlcyI6IkFETUlOIiwidXNlcm5hbWUiOiJvbGZhdEBob3RtYWlsLmNvbSJ9.y7veV_eELEyXMIwKC6r9ybpI8z_7qaBMKdAUl4h8RRM
 
 {
 "name": "Musik"
 }
 ###
-POST http://localhost:7070/auth/login
-Content-Type: application/json
 
-{
-  "email": "SørmeS@gmail.com",
-  "password": "123456ss"
-}
 ###
 POST http://localhost:7070/events
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJCb3JnZXJJbmZvcm1hdGlvbiIsInN1YiI6IlPDuHJtZVNAZ21haWwuY29tIiwiZXhwIjoxNzkzMzI2ODI1LCJyb2xlcyI6IlVTRVIiLCJ1c2VybmFtZSI6IlPDuHJtZVNAZ21haWwuY29tIn0.c5cUhesyAKfJTOlbGslgzEiloF6G1XWfRzDn1A7LEq4
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJCb3JnZXJJbmZvcm1hdGlvbiIsInN1YiI6Im9sZmF0QGhvdG1haWwuY29tIiwiZXhwIjoxNzkzNzk4NjkzLCJyb2xlcyI6IkFETUlOIiwidXNlcm5hbWUiOiJvbGZhdEBob3RtYWlsLmNvbSJ9._DSgbaezucQf7vrLIIsJsZpgq7YTZAPpEI55ESY3K7Y
 
 {
   "name": "Fodboldturnering",
@@ -42,46 +38,9 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJCb3JnZXJJbmZvcm1hdGlvbiIsI
 }
 
 ###
-POST http://localhost:7070/users
-Content-Type: application/json
-
-{
-  "firstName": "Shah",
-  "lastName": "Khan",
-  "birthDate": "21-12-1989",
-  "email": "SRK@gmail.com",
-  "password": "123456SRK",
-  "address": {
-    "streetName": "Stærevej",
-    "number": "46",
-    "floor": " 1 tv",
-    "postalCode": "2400",
-    "cityName": "København NV"
-  }
-}
-
-###
 POST http://localhost:7070/events
 Content-Type: application/json
-
-{
-  "name": "Basketball Cup",
-  "description": "Regional ungdomscup med hold fra hele Sjælland",
-  "startTime": "05-11-2026 10:00",
-  "endTime": "05-11-2026 16:00",
-  "categoryId": 1,
-  "address": {
-    "streetName": "Jagtvej",
-    "number": "69",
-    "floor": "0",
-    "postalCode": 2200,
-    "cityName": "København"
-  }
-}
-
-###
-POST http://localhost:7070/events
-Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJCb3JnZXJJbmZvcm1hdGlvbiIsInN1YiI6Im9sZmF0QGhvdG1haWwuY29tIiwiZXhwIjoxNzkzNzg4ODI4LCJyb2xlcyI6IkFETUlOIiwidXNlcm5hbWUiOiJvbGZhdEBob3RtYWlsLmNvbSJ9.xXhco6gbV8V269v7D3TqxwlNdLLwmBPu9NQ90rI9Lt0
 
 {
   "name": "KøbenhavnKLøbeevent",
@@ -101,6 +60,7 @@ Content-Type: application/json
 ###
 POST http://localhost:7070/events
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJCb3JnZXJJbmZvcm1hdGlvbiIsInN1YiI6Im9sZmF0QGhvdG1haWwuY29tIiwiZXhwIjoxNzkzNzUyMDQwLCJyb2xlcyI6IkFETUlOIiwidXNlcm5hbWUiOiJvbGZhdEBob3RtYWlsLmNvbSJ9.y7veV_eELEyXMIwKC6r9ybpI8z_7qaBMKdAUl4h8RRM
 
 {
   "name": "Volleyball Strandturnering",
@@ -120,6 +80,7 @@ Content-Type: application/json
 ###
 POST http://localhost:7070/events
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJCb3JnZXJJbmZvcm1hdGlvbiIsInN1YiI6Im9sZmF0QGhvdG1haWwuY29tIiwiZXhwIjoxNzkzNzUyMDQwLCJyb2xlcyI6IkFETUlOIiwidXNlcm5hbWUiOiJvbGZhdEBob3RtYWlsLmNvbSJ9.y7veV_eELEyXMIwKC6r9ybpI8z_7qaBMKdAUl4h8RRM
 
 {
   "name": "Jazz Aften",
@@ -139,6 +100,7 @@ Content-Type: application/json
 ###
 POST http://localhost:7070/events
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJCb3JnZXJJbmZvcm1hdGlvbiIsInN1YiI6Im9sZmF0QGhvdG1haWwuY29tIiwiZXhwIjoxNzkzNzUyMDQwLCJyb2xlcyI6IkFETUlOIiwidXNlcm5hbWUiOiJvbGZhdEBob3RtYWlsLmNvbSJ9.y7veV_eELEyXMIwKC6r9ybpI8z_7qaBMKdAUl4h8RRM
 
 {
   "name": "Rock Festival Mini",
@@ -157,4 +119,5 @@ Content-Type: application/json
 
 ###
 GET http://localhost:7070/events/category/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJCb3JnZXJJbmZvcm1hdGlvbiIsInN1YiI6Im9sZmF0QGhvdG1haWwuY29tIiwiZXhwIjoxNzkzNzUyMDQwLCJyb2xlcyI6IkFETUlOIiwidXNlcm5hbWUiOiJvbGZhdEBob3RtYWlsLmNvbSJ9.y7veV_eELEyXMIwKC6r9ybpI8z_7qaBMKdAUl4h8RRM
 

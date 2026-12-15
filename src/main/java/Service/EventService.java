@@ -23,7 +23,7 @@ public class EventService {
 
     }
 
-    public Event createEvent(CreateEventDTO dto) {
+    public Event createEvent(CreateEventDTO dto, User user) {
 
         dto.validate();
 
@@ -41,6 +41,7 @@ public class EventService {
                 dto.getAddress().getStreetName(),
                 dto.getAddress().getNumber(),
                 dto.getAddress().getFloor(),
+                dto.getAddress().getDoor(),
                 city
         );
 
@@ -57,6 +58,7 @@ public class EventService {
             address.setStreetName(dto.getAddress().getStreetName());
             address.setNumber(dto.getAddress().getNumber());
             address.setFloor(dto.getAddress().getFloor());
+            address.setDoor(dto.getAddress().getDoor());
             address.setLat(coords.getLat());
             address.setLng(coords.getLng());
             address.setCity(city);
@@ -73,13 +75,12 @@ public class EventService {
         event.setStartTime(dto.getStartTime());
         event.setEndTime(dto.getEndTime());
         event.setAddress(address);
+        event.setUser(user);
 
-        Event result = eventDAO.create(event);
-
-        return result;
+        return eventDAO.create(event);
     }
 
-        public Event findUserById ( int id){
+        public Event findEventById(int id){
             return eventDAO.findById(id);
         }
 
@@ -102,5 +103,9 @@ public class EventService {
 
     public List<Event> getAllEventsByPostalCode(String postalCode) {
         return eventDAO.findByPostalCode(postalCode);
+    }
+
+    public List<Event> getAllEventsByUser(User user) {
+        return eventDAO.findAllEventsByUser(user);
     }
 }

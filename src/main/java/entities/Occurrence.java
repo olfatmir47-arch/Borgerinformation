@@ -34,4 +34,7 @@ public abstract class Occurrence {
     @ManyToOne
     @JoinColumn(name = "address_id")
     private Address address;
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
 }

@@ -20,6 +20,4 @@ public class Event extends Occurrence {
     @ManyToOne
     @JoinColumn(name = "category_id")
     private Category category;
-
-
 }

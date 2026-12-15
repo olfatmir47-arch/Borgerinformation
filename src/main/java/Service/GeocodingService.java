@@ -8,6 +8,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import java.io.IOException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
@@ -35,6 +36,10 @@ public class GeocodingService {
 
        }  catch (JsonProcessingException e) {
            throw new RuntimeException(e.getMessage());
+
+       }    catch (IOException e){
+           throw new RuntimeException("Failed to connect with HERE API", e);
+
        }
    }
 
@@ -50,10 +55,13 @@ public class GeocodingService {
 
            String street = address.get("street").asText("");
            String houseNumber = address.get("houseNumber").asText("");
+           String floor = address.get("floor").asText("");
+           String door = address.get("door").asText("");
            String postalCode = address.get("postalCode").asText("");
            String city = address.get("city").asText("");
 
-           return new AddressDTO(street, houseNumber, postalCode, city);
+
+           return new AddressDTO(street, houseNumber, floor, door, postalCode, city);
 
        } catch (JsonProcessingException e) {
            throw new RuntimeException(e.getMessage());

@@ -10,7 +10,7 @@ import io.javalin.http.Context;
 import java.util.List;
 
 public class UserController {
-    private UserService userService;
+    private final UserService userService;
 
     public UserController(UserService userService){
         this.userService = userService;
@@ -44,13 +44,15 @@ public class UserController {
     public void updateUser(Context ctx) {
         int id = Integer.parseInt(ctx.pathParam("id"));
         CreateUserDTO dto = ctx.bodyAsClass(CreateUserDTO.class);
-        User updated = userService.updateUser(id, dto);
+        dk.bugelhartmann.UserDTO loggedInUser = ctx.attribute("user");
+        User updated = userService.updateUser(id, dto, loggedInUser);
         ctx.json(updated);
     }
 
     public void deleteUser(Context ctx) {
         int id = Integer.parseInt(ctx.pathParam("id"));
-        userService.delete(id);
+        dk.bugelhartmann.UserDTO loggedInUser = ctx.attribute("user");
+        userService.delete(id, loggedInUser);
         ctx.status(204);
     }
 }

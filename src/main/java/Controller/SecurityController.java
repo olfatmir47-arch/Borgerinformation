@@ -35,9 +35,12 @@ public class SecurityController implements ISecurityController {
     public void login(Context ctx) {
         try {
             VerifyUserDTO user = ctx.bodyAsClass(VerifyUserDTO.class);
+
+            String email = user.getEmail().trim().toLowerCase();
+
             User verifiedUser =
                     securityDAO.getVerifiedUser(
-                            user.getEmail(),
+                            email,
                             user.getPassword());
 
             UserDTO tokenUser = new UserDTO(
