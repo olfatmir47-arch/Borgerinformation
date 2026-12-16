@@ -1,6 +1,7 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 
-import { createEvent } from "../../apiFacade";
+import { createEvent } from "../../Api/eventApi";
+import { getCategories } from "../../Api/categoryApi";
 
 
 function formatDateTime(value) {
@@ -26,6 +27,12 @@ const [form, setForm] = useState({
     
 });
 const [error, setError] = useState("");
+const [categories, setCategories] = useState([]);
+useEffect(() => {
+    getCategories()
+        .then(data => setCategories(data))
+        .catch(err => console.error("Failed to fetch categories:", err));
+}, []);
 
     function handleChange(e) {
         setForm({ ...form, [e.target.name]: e.target.value });
@@ -69,7 +76,12 @@ const dto = {
                     <input type="text" name="description" placeholder="Description" value={form.description} onChange={handleChange} />
                     <input type="datetime-local" name="startTime" step="900" min="2026-01-01T00:00" placeholder="Start Time" value={form.startTime} onChange={handleChange} />
                     <input type="datetime-local" name="endTime" step="900" min="2026-01-01T00:00" placeholder="End Time" value={form.endTime} onChange={handleChange} />
-                    <input type="number" name="categoryId" placeholder="Category ID" value={form.categoryId} onChange={handleChange} />
+                    <select required name="categoryId" value={form.categoryId} onChange={handleChange}>
+                        <option value="">Select Category</option>
+                        {categories.map(category => (
+                            <option key={category.id} value={category.id}>{category.name}</option>
+                        ))}
+                    </select>
                     <input type="text" name="streetName" placeholder="Street Name" value={form.streetName} onChange={handleChange} />
                     <input type="text" name="number" placeholder="Number" value={form.number} onChange={handleChange} />
                     <input type="text" name="floor" placeholder="Floor" value={form.floor} onChange={handleChange} />

@@ -37,4 +37,6 @@ public abstract class Occurrence {
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;
+    @Column
+    private LocalDateTime createdAt;
 }

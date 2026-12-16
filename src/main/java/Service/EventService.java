@@ -76,6 +76,7 @@ public class EventService {
         event.setEndTime(dto.getEndTime());
         event.setAddress(address);
         event.setUser(user);
+        event.setCreatedAt(dto.getCreatedAt());
 
         return eventDAO.create(event);
     }

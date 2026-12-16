@@ -1,6 +1,7 @@
 package DAOs;
 
 import app.config.HibernateConfig;
+import java.util.List;
 import entities.Category;
 import entities.User;
 import jakarta.persistence.EntityManager;
@@ -41,6 +42,17 @@ private EntityManagerFactory emf;
                 .orElse(null);
 
     }
+public boolean isUsedByEvents(int id) {
+    try (EntityManager em = emf.createEntityManager()) {
+        Long count = em.createQuery(
+                "SELECT COUNT(e) FROM Event e WHERE e.category.id = :categoryId",
+                Long.class)
+            .setParameter("categoryId", id)
+            .getSingleResult();
+
+        return count > 0;
+    }
+}
 
     public void delete(int id) {
         EntityManager em = emf.createEntityManager();
@@ -52,6 +64,13 @@ private EntityManagerFactory emf;
         }
         em.getTransaction().commit();
         em.close();
+    }
+    public List<Category> findAll() {
+        EntityManager em = emf.createEntityManager();
+        List<Category> categories = em.createQuery("SELECT c FROM Category c", Category.class)
+                .getResultList();
+        em.close();
+        return categories;
     }
 
 }

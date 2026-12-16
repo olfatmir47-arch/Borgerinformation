@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { getAllUsers } from "../../apiFacade";
+import { getAllUsers } from "../../Api/userApi";
 
 export default function Users() {
     const [users, setUsers] = useState([]);
@@ -19,11 +19,8 @@ export default function Users() {
         fetchUsers();
     }, []);
 
-    function formatDate(date) {
-    const year = date.substring(0, 4);
-    const month = date.substring(4, 6);
-    const day = date.substring(6, 8);
-
+function formatDate(date) {
+    const [year, month, day] = date;
     return `${day}-${month}-${year}`;
 }
   return (
@@ -35,7 +32,7 @@ export default function Users() {
             <p>ID: {user.id}</p>
             <p>Name: {user.firstName} {user.lastName}</p>
             <p>Email: {user.email}</p>
-            <p>Birthdate: {user.dateOfBirth}</p>
+            <p>Birthdate: {formatDate(user.dateOfBirth)}</p>
         </div>
 
         ))}

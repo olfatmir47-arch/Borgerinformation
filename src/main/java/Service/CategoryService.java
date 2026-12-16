@@ -1,7 +1,8 @@
 package Service;
 
+import java.util.List;
 import DAOs.CategoryDAO;
-
+import DTO.Category.CategoryDTO;
 import DTO.Category.CreateCategoryDTO;
 import entities.Category;
 
@@ -24,7 +25,14 @@ public class CategoryService {
         return result;
     }
 
-    public void delete(int id){
+    public void delete(int id){ 
+        if (categoryDAO.isUsedByEvents(id)) {
+            throw new IllegalArgumentException("Category is being used and cannot be deleted");
+        }
         categoryDAO.delete(id);
+    }
+    
+    public List<Category> getAllCategories() {
+        return categoryDAO.findAll();
     }
 }
