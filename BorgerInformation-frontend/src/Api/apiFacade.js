@@ -1,6 +1,5 @@
-const BASE_URL = 'http://localhost:7070'
+export const BASE_URL = 'http://localhost:7070'
 const LOGIN_ENDPOINT = "/auth/login";
-const REGISTER_ENDPOINT = "/createuser";
 const TOKEN_KEY = 'jwtToken'
 
 function saveJwtToken(jwt) {
@@ -146,51 +145,4 @@ export async function fetchFromServer(url, options = {}) {
 
 export function logout() {
   localStorage.removeItem(TOKEN_KEY);
-}
-
-export async function register(user) {
-  const response = await fetch(`${BASE_URL}${REGISTER_ENDPOINT}`, {
-    method: 'POST',
-    headers: {  'Content-Type': 'application/json' },
-    body: JSON.stringify(user),
-    includeAuthOption: false
-  })
-  if (!response.ok) {
-    const errorText = await response.text().catch(() => '')
-    throw new Error(`Registration failed: ${response.status} ${errorText}`.trim())
-  }
-
-  return response.json()
-}
-
-export function getAllUsers() {
-  return fetchFromServer('/users') 
-}
-
-export function getUserById(id) {
-    return fetchFromServer(`users/${id}`);
-}
-
-export function updateUser(id, userData) {
-    return fetchFromServer(`users/${id}`, {
-        method: "PUT",
-        body: JSON.stringify(userData)
-    });
-}
-
-export function deleteUser(id) {
-    return fetchFromServer(`users/${id}`, {
-        method: "DELETE"
-    });
-}
-
-export function createEvent(eventData) {
-    return fetchFromServer('events', {
-        method: "POST",
-        body: eventData
-    });
-}
-
-export function getMyEvents() {
-    return fetchFromServer('events/myEvents');
 }

@@ -22,7 +22,8 @@ public class EventDTO {
     private LocalDateTime startTime;
     private LocalDateTime endTime;
     private AddressDTO address;
-    private CategoryDTO category;
+    private CategoryDTO category;   
+    private LocalDateTime createdAt;
 
     public EventDTO(Event event) {
         this.id = event.getId();
@@ -32,5 +33,6 @@ public class EventDTO {
         this.endTime = event.getEndTime();
         this.address = new AddressDTO(event.getAddress());
         this.category = new CategoryDTO(event.getCategory());
+        this.createdAt = event.getCreatedAt();
     }
 }

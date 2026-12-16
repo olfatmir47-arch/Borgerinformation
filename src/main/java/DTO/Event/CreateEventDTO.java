@@ -23,6 +23,7 @@ public class CreateEventDTO {
     private LocalDateTime endTime;
     private CreateAddressDTO address;
     private int categoryId;
+    private LocalDateTime createdAt;
 
 
     public void validate() {

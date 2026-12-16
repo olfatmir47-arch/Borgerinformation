@@ -9,7 +9,8 @@ public class CategoryRoutes {
 
     public static void register(Javalin app, CategoryController categoryController) {
 
-        app.post("/adminPage", categoryController::createCategory, Role.ADMIN);
+        app.post("/createCategory", categoryController::createCategory, Role.ADMIN);
         app.delete("/categories/{id}", categoryController::deleteCategory, Role.ADMIN);
+        app.get("/categories", categoryController::getAllCategories, Role.ADMIN, Role.USER);
     }
 }

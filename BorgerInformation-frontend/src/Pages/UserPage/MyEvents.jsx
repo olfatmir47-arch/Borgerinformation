@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { getMyEvents } from "../../apiFacade";
+import { getMyEvents } from "../../Api/eventApi";
 
 function MyEvents() {
     const [events, setEvents] = useState([]);
@@ -31,7 +31,7 @@ return (
                 <div key={event.id}>
                     <p>Name: {event.name}</p>
                     <p>Beskrivelse: {event.description}</p>
-                    <p>Kategori: {event.categoryId}</p>
+                    <p>Kategori: {event.category.name}</p>
                     <p>Start: {formatDate(event.startTime)}</p>
                     <p>Slut: {formatDate(event.endTime)}</p>
                     <p>Adresse: {event.address.streetName} {event.address.number}, {event.address.floor}. {event.address.door}, {event.address.postalCode} {event.address.city}</p>
