@@ -29,7 +29,7 @@ public class UserControllerTest {
 
     @BeforeAll
     static void startServer() {
-        emf = HibernateTestConfig.getEntityManagerFactory();
+        emf = HibernateTestConfig.createEntityManagerFactory();
         app = Javalin.create(config -> {
             config.jsonMapper(new JavalinJackson());
         }).start(7070);
