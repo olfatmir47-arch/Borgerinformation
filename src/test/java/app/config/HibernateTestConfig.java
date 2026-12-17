@@ -6,19 +6,10 @@ import java.util.Properties;
 
 public final class HibernateTestConfig {
 
-    private static volatile EntityManagerFactory emf;
-
     private HibernateTestConfig() {}
 
-    public static EntityManagerFactory getEntityManagerFactory() {
-        if (emf == null) {
-            synchronized (HibernateTestConfig.class) {
-                if (emf == null) {
-                    emf = HibernateEmfBuilder.build(buildProps());
-                }
-            }
-        }
-        return emf;
+    public static EntityManagerFactory createEntityManagerFactory() {
+        return HibernateEmfBuilder.build(buildProps());
     }
 
     private static Properties buildProps() {

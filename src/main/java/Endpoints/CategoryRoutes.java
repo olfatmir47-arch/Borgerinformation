@@ -1,7 +1,6 @@
 package Endpoints;
 
 import Controller.CategoryController;
-import Controller.UserController;
 import entities.Role;
 import io.javalin.Javalin;
 

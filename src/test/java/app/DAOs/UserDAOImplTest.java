@@ -26,7 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class UserDAOImplTest {
-    private final EntityManagerFactory emf = HibernateTestConfig.getEntityManagerFactory();
+    private final EntityManagerFactory emf = HibernateTestConfig.createEntityManagerFactory();
 
 
     private UserDAOImpl userDAO;

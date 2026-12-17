@@ -33,6 +33,7 @@ function formatDate(date) {
             <p>Name: {user.firstName} {user.lastName}</p>
             <p>Email: {user.email}</p>
             <p>Birthdate: {formatDate(user.dateOfBirth)}</p>
+            <p>-----------</p>
         </div>
 
         ))}
