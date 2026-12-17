@@ -2,6 +2,7 @@ package Controller;
 
 import DTO.Event.CreateEventDTO;
 import DTO.Event.EventDTO;
+import DTO.Event.AdminEventDTO;
 import Service.EventService;
 import dk.bugelhartmann.UserDTO;
 import entities.Event;
@@ -9,8 +10,6 @@ import entities.User;
 import io.javalin.http.Context;
 import DAOs.UserDAOImpl;
 import io.javalin.http.UnauthorizedResponse;
-import org.jetbrains.annotations.NotNull;
-
 
 import java.util.List;
 
@@ -54,6 +53,12 @@ private UserDAOImpl userDAO;
         List<Event> events = eventService.findAll();
 
         List<EventDTO> response = events.stream().map(EventDTO::new).toList();
+        ctx.json(response);
+    }
+    public void getAllEventsAdmin(Context ctx) {
+        List<Event> events = eventService.findAll();
+
+        List<AdminEventDTO> response = events.stream().map(AdminEventDTO::new).toList();
         ctx.json(response);
     }
 

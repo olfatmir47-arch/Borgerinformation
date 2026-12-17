@@ -14,3 +14,15 @@ export function getMyEvents() {
 export function getAllEvents() {
     return fetchFromServer('events');
 }
+
+export function getEventsByCategory(categoryId) {
+    return fetchFromServer(`events/category/${categoryId}`);
+}
+
+export function getEventsByPostalCode(postalCode) {
+    return fetchFromServer(`events/getByPostalCode/${postalCode}`);
+}
+
+export function getAllEventsAdmin() {
+    return fetchFromServer('events/admin');
+}

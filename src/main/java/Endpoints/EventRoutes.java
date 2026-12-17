@@ -14,5 +14,6 @@ public class EventRoutes {
         app.get("/events/category/{id}", eventController::getAllEventsByCategory, Role.USER, Role.ADMIN);
         app.get("events/getByPostalCode/{postalCode}", eventController::getEventsByPostalCode, Role.USER, Role.ADMIN);
         app.get("events/myEvents", eventController::getEventsByUser, Role.ADMIN, Role.USER);
+        app.get("/events/admin", eventController::getAllEventsAdmin, Role.ADMIN);
     }
 }
