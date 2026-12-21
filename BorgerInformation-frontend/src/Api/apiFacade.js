@@ -1,4 +1,4 @@
-export const BASE_URL = 'http://localhost:7070'
+export const BASE_URL = import.meta.env.DEV ? 'http://localhost:7070' : '/api'
 const LOGIN_ENDPOINT = "/auth/login";
 const TOKEN_KEY = 'jwtToken'
 
