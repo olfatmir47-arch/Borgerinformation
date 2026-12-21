@@ -30,13 +30,17 @@ public class UserService {
 
     public User createUser(CreateUserDTO dto) {
 
-        dto.validate();
+        try {
+            dto.validate();
+        } catch (IllegalArgumentException e) {
+            throw new ApiException(400, e.getMessage());
+        }
 
         String email = dto.getEmail().trim().toLowerCase();
 
         // 1. Tjek om brugeren findes, FØR du opretter by og adresse
         if (userDAO.findByEmail(email) != null) {
-            throw new IllegalArgumentException("User already exists");
+            throw new ApiException(409, "Der findes allerede en bruger med den e-mailadresse.");
         }
 
         City city = cityDAO.findByPostalCode(dto.getAddress().getPostalCode());
