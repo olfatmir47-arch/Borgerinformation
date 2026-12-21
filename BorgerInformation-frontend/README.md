@@ -12,6 +12,8 @@ npm run dev
 Frontend bruger `http://localhost:7070` til backend under udvikling. Et
 produktionsbuild bruger `/api` på samme domæne som frontend.
 
+Kør frontend-testene med `npm test`.
+
 ## Deployment
 
 GitHub Actions bygger frontend og kopierer filerne til

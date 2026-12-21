@@ -22,6 +22,23 @@ import static org.hamcrest.Matchers.*;
 
 public class UserControllerTest {
     private static final String ENDPOINT_URL = "/users";
+    private static final String CREATE_USER_BODY = """
+            {
+              "firstName": "Anna",
+              "lastName": "Jensen",
+              "birthDate": "15-05-1995",
+              "email": "anna.jensen@example.com",
+              "password": "annaPass95",
+              "address": {
+                "streetName": "Allegade",
+                "number": "10",
+                "floor": "",
+                "door": "",
+                "postalCode": "2000",
+                "cityName": "Frederiksberg"
+              }
+            }
+            """;
     private static EntityManagerFactory emf;
     private static Javalin app;
     private Map<String, User> seeded;
@@ -81,26 +98,9 @@ public class UserControllerTest {
 
     @Test
     void createUser() {
-        String body = """
-                {
-                  "firstName": "Anna",
-                  "lastName": "Jensen",
-                  "birthDate": "15-05-1995",
-                  "email": "anna.jensen@example.com",
-                  "password": "annaPass95",
-                  "address": {
-                    "streetName": "Allegade",
-                    "number": "10",
-                    "floor": "",
-                    "door": "",
-                    "postalCode": "2000",
-                    "cityName": "Frederiksberg"
-                  }
-                }
-                """;
                 given()
                         .contentType(ContentType.JSON)
-                        .body(body)
+                        .body(CREATE_USER_BODY)
                         .when()
                         .post("/createuser")
                         .then()
@@ -113,7 +113,29 @@ public class UserControllerTest {
 
     }
 
+    @Test
+    void createUserRejectsExistingEmail() {
+        given()
+                .contentType(ContentType.JSON)
+                .body(CREATE_USER_BODY.replace("anna.jensen@example.com", "lars.larsen98@example.com"))
+                .when()
+                .post("/createuser")
+                .then()
+                .statusCode(409)
+                .body("message", equalTo("Der findes allerede en bruger med den e-mailadresse."));
+    }
 
+    @Test
+    void createUserExplainsInvalidInput() {
+        given()
+                .contentType(ContentType.JSON)
+                .body(CREATE_USER_BODY.replace("annaPass95", "short"))
+                .when()
+                .post("/createuser")
+                .then()
+                .statusCode(400)
+                .body("message", equalTo("Password must be at least 8 characters"));
+    }
     @Test
     void getAllUsers() {
         given()

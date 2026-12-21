@@ -4,10 +4,12 @@ package Controller;
 import DTO.User.CreateUserDTO;
 import DTO.User.UserDTO;
 import Service.UserService;
+import app.exceptions.ApiException;
 import entities.User;
 import io.javalin.http.Context;
 
 import java.util.List;
+import java.util.Map;
 
 public class UserController {
     private final UserService userService;
@@ -28,7 +30,16 @@ public class UserController {
 
     public void createUser(Context ctx){
         CreateUserDTO dto = ctx.bodyAsClass(CreateUserDTO.class);
-        User user = userService.createUser(dto);
+        User user;
+        try {
+            user = userService.createUser(dto);
+        } catch (ApiException e) {
+            if (e.getCode() != 400 && e.getCode() != 409) {
+                throw e;
+            }
+            ctx.status(e.getCode()).json(Map.of("message", e.getMessage()));
+            return;
+        }
         UserDTO userDTO = new UserDTO();
         userDTO.setFirstName(user.getFirstName());
         userDTO.setLastName(user.getLastName());
