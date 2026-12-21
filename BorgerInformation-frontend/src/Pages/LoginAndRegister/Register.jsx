@@ -1,11 +1,9 @@
 import { useState } from "react";
 import { register } from "../../Api/userApi";
 
-function toInputDate(date) {
-    if (!date) return "";
-
-    const [year, month, day] = date;
-    return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+function formatDate(isoDate) {
+    const [year, month, day] = isoDate.split("-");
+    return `${day}-${month}-${year}`;
 }
 
 function Register({ onBackToLogin }) {
@@ -41,7 +39,7 @@ function Register({ onBackToLogin }) {
         const dto = {
             firstName: form.firstName,
             lastName: form.lastName,
-            birthDate: toInputDate(form.birthDate),
+            birthDate: formatDate(form.birthDate),
             email: form.email.trim(),
             password: form.password,
             address: {
