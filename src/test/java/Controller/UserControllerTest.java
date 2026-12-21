@@ -89,11 +89,12 @@ public class UserControllerTest {
                   "email": "anna.jensen@example.com",
                   "password": "annaPass95",
                   "address": {
-                    "streetName": "Julius Valentiners Vej",
-                    "number": "24",
+                    "streetName": "Allegade",
+                    "number": "10",
                     "floor": "",
+                    "door": "",
                     "postalCode": "2000",
-                    "cityName": "Frederiksberg" }
+                    "cityName": "Frederiksberg"
                   }
                 }
                 """;
@@ -101,7 +102,7 @@ public class UserControllerTest {
                         .contentType(ContentType.JSON)
                         .body(body)
                         .when()
-                        .post("/users/")
+                        .post("/createuser")
                         .then()
                         .statusCode(200)
                         .body("firstName", equalTo("Anna"))
@@ -137,9 +138,10 @@ public class UserControllerTest {
           "email": "anna.updated@example.com",
           "password": "annaPass95",
           "address": {
-            "streetName": "Julius Valentiners Vej",
-            "number": "24",
+            "streetName": "Allegade",
+            "number": "10",
             "floor": "",
+            "door": "",
             "postalCode": "2000",
             "cityName": "Frederiksberg"
           }
