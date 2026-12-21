@@ -37,6 +37,7 @@ public final class UserTestPopulator {
             address1.setStreetName("Allegade");
             address1.setNumber("10");
             address1.setFloor("");
+            address1.setDoor("");
             address1.setLat(55.6797);
             address1.setLng(12.5345);
             address1.setCity(city1);
