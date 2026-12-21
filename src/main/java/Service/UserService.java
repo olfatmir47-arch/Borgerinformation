@@ -129,46 +129,26 @@ public class UserService {
         user.setEmail(dto.getEmail());
         user.setDateOfBirth(dto.getBirthDate());
 
-        
-        City city = cityDAO.findByPostalCode(dto.getAddress().getPostalCode());
+        Address address = user.getAddress();
 
+        if(address == null) {
+            address = new Address();
+        }
+        address.setStreetName(dto.getAddress().getStreetName());
+        address.setNumber(dto.getAddress().getNumber());
+        address.setFloor(dto.getAddress().getFloor());
+        address.setDoor(dto.getAddress().getDoor());
+        user.setAddress(address);
+
+        City city = address.getCity();
         if(city == null) {
             city = new City();
-            city.setPostalCode(dto.getAddress().getPostalCode());
-            city.setCityName(dto.getAddress().getCityName());
-            cityDAO.createCity(city);
         }
 
-               Address address = addressDAO.findAddress(
-                dto.getAddress().getStreetName(),
-                dto.getAddress().getNumber(),
-                dto.getAddress().getFloor(),
-                dto.getAddress().getDoor(),
-                city
-        );
+        city.setCityName(dto.getAddress().getCityName());
+        city.setPostalCode(dto.getAddress().getPostalCode());
+        address.setCity(city);
 
-                CoordinatesDTO coords = null;
-        if (address == null) {
-            coords = geocodingService.geocode(
-                    dto.getAddress().getStreetName(),
-                    dto.getAddress().getNumber(),
-                    city.getPostalCode(),
-                    city.getCityName()
-            );
-
-
-            address = new Address();
-            address.setStreetName(dto.getAddress().getStreetName());
-            address.setNumber(dto.getAddress().getNumber());
-            address.setFloor(dto.getAddress().getFloor());
-            address.setDoor(dto.getAddress().getDoor());
-            address.setLat(coords.getLat());
-            address.setLng(coords.getLng());
-            address.setCity(city);
-
-            addressDAO.createAddress(address);
-        }
-        user.setAddress(address);
         return userDAO.update(user);
     }
 

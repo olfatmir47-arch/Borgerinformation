@@ -28,7 +28,7 @@ export function getUserById(id) {
 export function updateUser(id, userData) {
     return fetchFromServer(`users/${id}`, {
         method: "PUT",
-        body: userData
+        body: JSON.stringify(userData)
     });
 }
 

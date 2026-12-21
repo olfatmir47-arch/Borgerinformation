@@ -23,7 +23,6 @@ public class Main {
         }).start(7070);
         app.exception(Exception.class, (e, ctx) -> {
             e.printStackTrace();
-            ctx.status(500).json("Internal Server Error");
         });
 
         AppConfig.configure(app, HibernateConfig.getEntityManagerFactory());

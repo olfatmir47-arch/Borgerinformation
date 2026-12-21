@@ -39,7 +39,7 @@ function Register({ onBackToLogin }) {
         const dto = {
             firstName: form.firstName,
             lastName: form.lastName,
-            birthDate: formatDate(form.birthDate),
+            birthDate: formatDate(form.birthDate), // "YYYY-MM-DD"
             email: form.email.trim(),
             password: form.password,
             address: {
