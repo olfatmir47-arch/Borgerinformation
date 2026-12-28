@@ -7,11 +7,13 @@ function Login({ onLoginSuccess}) {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
+    const [success, setSuccess] = useState("");
     const [showRegister, setShowRegister] = useState(false);
 
 function handleLogin(e) {
     e.preventDefault();
     setError("");
+    setSuccess("");
 
     login({
         email,
@@ -29,7 +31,13 @@ function handleLogin(e) {
 }
 
    if (showRegister) {
-        return <Register onBackToLogin={() => setShowRegister(false)} />;
+        return <Register
+            onBackToLogin={() => setShowRegister(false)}
+            onRegisterSuccess={() => {
+                setShowRegister(false);
+                setSuccess("Brugeren er oprettet. Du kan nu logge ind.");
+            }}
+        />;
     }
 
     return (
@@ -53,10 +61,11 @@ function handleLogin(e) {
                 />
 
                 {error && <p style={{ color: "red" }}>{error}</p>}
+                {success && <p role="status">{success}</p>}
 
                 <button type="submit">Login</button>
 
-                <button type="button" onClick={() => setShowRegister(true)}>
+                <button type="button" onClick={() => { setSuccess(""); setShowRegister(true); }}>
                     Register
                 </button>
             </form>

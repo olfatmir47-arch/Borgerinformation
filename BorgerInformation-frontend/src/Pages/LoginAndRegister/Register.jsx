@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { register } from "../../Api/userApi";
 
 function formatDate(isoDate) {
@@ -6,7 +6,7 @@ function formatDate(isoDate) {
     return `${day}-${month}-${year}`;
 }
 
-function Register({ onBackToLogin }) {
+function Register({ onBackToLogin, onRegisterSuccess }) {
     const [form, setForm] = useState({
         firstName: "",
         lastName: "",
@@ -22,13 +22,16 @@ function Register({ onBackToLogin }) {
         cityName: "",
     });
     const [error, setError] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const submitting = useRef(false);
 
     function handleChange(e) {
         setForm({ ...form, [e.target.name]: e.target.value });
     }
 
-    function handleRegister(e) {
+    async function handleRegister(e) {
         e.preventDefault();
+        if (submitting.current) return;
         setError("");
 
         if (form.password !== form.confirmPassword) {
@@ -52,12 +55,19 @@ function Register({ onBackToLogin }) {
             },
         };
 
-        register(dto)
-            .then(() => onBackToLogin())
-            .catch(err => {
-                console.error("Register error:", err);
-                setError(err.message || "Kunne ikke oprette bruger");
-            });
+        submitting.current = true;
+        setIsSubmitting(true);
+        try {
+            await register(dto);
+        } catch (err) {
+            console.error("Register error:", err);
+            setError(err.message || "Kunne ikke oprette bruger");
+            return;
+        } finally {
+            submitting.current = false;
+            setIsSubmitting(false);
+        }
+        onRegisterSuccess();
     }
 
     return (
@@ -81,8 +91,8 @@ function Register({ onBackToLogin }) {
 
                 {error && <p style={{ color: "red" }}>{error}</p>}
 
-                <button type="submit">Opret</button>
-                <button type="button" onClick={onBackToLogin}>Tilbage til login</button>
+                <button type="submit" disabled={isSubmitting}>{isSubmitting ? "Opretter..." : "Opret"}</button>
+                <button type="button" onClick={onBackToLogin} disabled={isSubmitting}>Tilbage til login</button>
             </form>
         </div>
     );
